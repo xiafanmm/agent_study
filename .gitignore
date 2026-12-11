@@ -1,0 +1,49 @@
+# Python & uv environments / packages / caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+wheels/
+.uv/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.python-version
+uv.lock
+
+# Env & secrets
+.env
+.env.local
+
+# Data, model weights, outputs & checkpoints
+*.jsonl
+!02_distill_data/questions.jsonl
+trajectories/*.json
+data/*.json
+data/*.jsonl
+data/*.parquet
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+outputs/
+checkpoints/
+wandb/
+runs/
+
+# OS & editor
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/

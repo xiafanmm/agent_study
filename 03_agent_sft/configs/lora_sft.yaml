@@ -1,0 +1,23 @@
+# Example LLaMA-Factory LoRA SFT config for Stage 3
+model_name_or_path: Qwen/Qwen2.5-3B-Instruct
+
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_target: all
+
+dataset: agent_distilled
+template: qwen
+cutoff_len: 4096
+overwrite_cache: true
+mask_history: false # LLaMA-Factory masks user/tool turns automatically in ShareGPT/OpenAI tool format
+
+output_dir: outputs/qwen2.5-3b-agent-lora
+logging_steps: 5
+save_steps: 100
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+learning_rate: 2.0e-4
+num_train_epochs: 3.0
+bf16: true
