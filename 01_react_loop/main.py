@@ -41,9 +41,9 @@ def chat_completion(
 
 
 def run_agent(query: str, max_steps: int = 8) -> list[dict]:
-    base_url = os.getenv("MAGPIE_BASE_URL", "http://127.0.0.1:8000/v1")
-    api_key = os.getenv("MAGPIE_API_KEY", "")
-    model = os.getenv("TEACHER_MODEL", "models/gemma-4-31b-it")
+    base_url = os.getenv("MAGPIE_BASE_URL", "http://127.0.0.1:3425/v1")
+    api_key = os.getenv("MAGPIE_API_KEY", "magpie")
+    model = os.getenv("TEACHER_MODEL", "google/models/gemma-4-31b-it")
 
     messages: list[dict] = [
         {"role": "system", "content": SYSTEM_PROMPT},
