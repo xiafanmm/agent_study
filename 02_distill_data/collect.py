@@ -110,7 +110,7 @@ def main() -> None:
     if args.mode == "teacher":
         base_url = os.getenv("MAGPIE_BASE_URL", "http://127.0.0.1:8000/v1")
         api_key = os.getenv("MAGPIE_API_KEY", "")
-        model = os.getenv("TEACHER_MODEL", "qwen2.5:7b")
+        model = os.getenv("TEACHER_MODEL", "models/gemma-4-31b-it")
     else:
         base_url = os.getenv("STUDENT_BASE_URL", os.getenv("MAGPIE_BASE_URL", "http://127.0.0.1:11434/v1"))
         api_key = os.getenv("STUDENT_API_KEY", os.getenv("MAGPIE_API_KEY", "ollama"))
