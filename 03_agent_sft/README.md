@@ -23,7 +23,7 @@ uv sync --extra train
 cd 03_agent_sft
 
 # 1. 准备并合并训练数据
-uv run python prepare_data.py --local ../02_distill_data/data/distilled.jsonl --out data/train.jsonl
+uv run python prepare_data.py --local ../02_distill_data/data/processed/distilled.jsonl --out data/train.jsonl
 
 # 2. 启动 TRL LoRA SFT
 uv run python train_sft.py --data data/train.jsonl --output-dir outputs/qwen2.5-3b-agent-lora

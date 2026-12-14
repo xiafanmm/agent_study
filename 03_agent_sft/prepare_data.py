@@ -19,7 +19,7 @@ def load_jsonl(path: Path) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--local", default="../02_distill_data/data/distilled.jsonl")
+    parser.add_argument("--local", default="../02_distill_data/data/processed/distilled.jsonl")
     parser.add_argument("--hf-dataset", default="", help="Optional HF dataset name, e.g. NousResearch/hermes-function-calling-v1")
     parser.add_argument("--hf-samples", type=int, default=2000)
     parser.add_argument("--out", default="data/train.jsonl")
