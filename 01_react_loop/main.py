@@ -12,6 +12,11 @@ from dotenv import load_dotenv
 
 from tools import TOOL_REGISTRY, TOOL_SCHEMAS
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+from utils.traj2md import save_trajectory_md  # noqa: E402
+
 SYSTEM_PROMPT = (
     "You are a helpful assistant with access to web search and a Python interpreter. "
     "Use tools whenever you need fresh facts or exact calculations."
@@ -45,14 +50,57 @@ def run_agent(query: str, max_steps: int = 8) -> list[dict]:
     api_key = os.getenv("MAGPIE_API_KEY", "magpie")
     model = os.getenv("TEACHER_MODEL", "google/models/gemma-4-31b-it")
 
-    messages: list[dict] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": query},
+    # messages: list[dict] = [
+    #     {"role": "system", "content": SYSTEM_PROMPT},
+    #     {"role": "user", "content": query},
+    # ]
+
+    # with httpx.Client() as client:
+    #     for step in range(1, max_steps + 1):
+    #         msg = chat_completion(client, base_url, api_key, model, messages)
+    #         messages.append(msg)
+
+    #         tool_calls = msg.get("tool_calls") or []
+    #         if tool_calls:
+    #             for tc in tool_calls:
+    #                 name = tc["function"]["name"]
+    #                 raw_args = tc["function"].get("arguments", "{}")
+    #                 try:
+    #                     args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+    #                     result = TOOL_REGISTRY[name](**args)
+    #                 except Exception as exc:
+    #                     result = f"Tool execution error: {type(exc).__name__}: {exc}"
+
+    #                 print(f"[step {step}] {name}({raw_args}) -> {str(result)[:160]}")
+    #                 messages.append(
+    #                     {
+    #                         "role": "tool",
+    #                         "tool_call_id": tc["id"],
+    #                         "name": name,
+    #                         "content": str(result),
+    #                     }
+    #                 )
+    #         else:
+    #             print(f"\n[final]\n{msg.get('content', '')}")
+    #             break
+
+    # return messages
+
+    messages : list[dict] = [
+        {"role" : "system", "content" : SYSTEM_PROMPT},
+        {"role" : "user", "content" : query}
     ]
+
 
     with httpx.Client() as client:
         for step in range(1, max_steps + 1):
-            msg = chat_completion(client, base_url, api_key, model, messages)
+            msg = chat_completion(
+                client=client,
+                base_url= base_url,
+                api_key=api_key,
+                model=model,
+                messages=messages,
+            )
             messages.append(msg)
 
             tool_calls = msg.get("tool_calls") or []
@@ -64,22 +112,23 @@ def run_agent(query: str, max_steps: int = 8) -> list[dict]:
                         args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
                         result = TOOL_REGISTRY[name](**args)
                     except Exception as exc:
-                        result = f"Tool execution error: {type(exc).__name__}: {exc}"
+                        result = f"Tool execution error: {type(exc).__name__} : {exc}"
 
-                    print(f"[step {step}] {name}({raw_args}) -> {str(result)[:160]}")
+                    print(f"[step {step}] {name} ({raw_args}) -> {str(result)[:160]}")
                     messages.append(
                         {
-                            "role": "tool",
-                            "tool_call_id": tc["id"],
-                            "name": name,
-                            "content": str(result),
+                            "role" : "tool",
+                            "tool_call_id" : tc['id'],
+                            "name" : name,
+                            "content" : str(result)
                         }
                     )
             else:
                 print(f"\n[final]\n{msg.get('content', '')}")
                 break
-
     return messages
+
+
 
 
 def main() -> None:
@@ -90,7 +139,8 @@ def main() -> None:
     out_path = Path(__file__).resolve().parent / "trajectories" / "trajectory.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(messages, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\nSaved trajectory to {out_path}")
+    md_path = save_trajectory_md(messages, out_path.with_suffix(".md"), title="Stage 1 Trajectory")
+    print(f"\nSaved trajectory to {out_path} and {md_path}")
 
 
 if __name__ == "__main__":

@@ -27,10 +27,12 @@ uv.lock
 # Data, model weights, outputs & checkpoints
 *.jsonl
 !02_distill_data/questions.jsonl
-trajectories/*.json
-data/*.json
-data/*.jsonl
-data/*.parquet
+**/trajectories/*.json
+**/trajectories/*.md
+**/data/*.json
+**/data/*.jsonl
+**/data/*.md
+**/data/*.parquet
 *.safetensors
 *.bin
 *.pt
@@ -47,3 +49,4 @@ runs/
 .ipynb_checkpoints/
 .vscode/
 .idea/
+.vllm_run/

@@ -32,6 +32,10 @@ uv sync --extra train
 
 ```bash
 uv run python 01_react_loop/main.py
+
+# 任意阶段把轨迹 (.json / .jsonl) 转成 Markdown 方便在 VS Code 中预览 (Cmd+Shift+V)
+uv run traj2md 01_react_loop/trajectories/trajectory.json
+uv run traj2md 02_distill_data/data/student_raw.jsonl --limit 5
 ```
 
 复制 `.env.example` 为 `.env`，配置你的 Magpie 本地网关地址（`MAGPIE_BASE_URL`）、网关 Key（`MAGPIE_API_KEY`）与模型名即可，全程通过 `httpx` 直连本地网关，不依赖云端官方 SDK：
